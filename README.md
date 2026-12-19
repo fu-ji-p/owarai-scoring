@@ -1,73 +1,33 @@
-# React + TypeScript + Vite
+# お笑い採点
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+M-1・R-1・キングオブコントを家族で採点して、結果を比べるための Web アプリです。
 
-Currently, two official plugins are available:
+- 公開先: https://fu-ji-p.github.io/owarai-scoring/
+- データ: Supabase（無料プランは 1 週間ほど使わないと一時停止します。大会の前にダッシュボードで止まっていないか確認してください）
+- 変更履歴: [CHANGELOG.md](CHANGELOG.md)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ホーム画面に追加する
 
-## React Compiler
+- **iPhone**: Safari で開く → 共有ボタン → 「ホーム画面に追加」
+- **Android**: Chrome で開く → 右上の︙ → 「ホーム画面に追加」または「アプリをインストール」
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 開発
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+`.env` に `VITE_SUPABASE_URL` と `VITE_SUPABASE_ANON_KEY` が必要です（`.env.example` を参照）。
+`main` に push すると GitHub Actions が GitHub Pages に公開します。
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## バージョン管理の手順
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+更新のたびに次を行います。
+
+1. `CHANGELOG.md` の先頭に新しいバージョンの変更点を書く
+2. `package.json` の `version` を上げる（機能追加はマイナー、不具合修正はパッチ）
+3. コミットして `vX.Y.Z` のタグを付ける
+4. `git push --follow-tags` で公開する
+
+アプリ画面の下に表示されるバージョン番号は `package.json` から自動で入ります。

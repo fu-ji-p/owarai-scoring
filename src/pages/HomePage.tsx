@@ -185,6 +185,8 @@ export default function HomePage() {
           )}
         </div>
       )}
+
+      <p className="mt-10 text-center text-xs text-text-secondary/60">v{__APP_VERSION__}</p>
     </div>
   );
 }

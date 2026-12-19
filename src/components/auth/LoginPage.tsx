@@ -67,6 +67,8 @@ export default function LoginPage() {
             </button>
           ))}
         </div>
+
+        <p className="mt-8 text-xs text-text-secondary/60">v{__APP_VERSION__}</p>
       </div>
     );
   }

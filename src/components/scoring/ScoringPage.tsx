@@ -140,6 +140,16 @@ export default function ScoringPage() {
     ? scores.find((s) => s.performer_id === selectedPerformer.id)
     : undefined;
 
+  // 最終決戦の出場者を採点しているか（「1stラウンド修正」タブで開いたときは false）
+  const isScoringFinal = phase === 'final-round' && editingRound === 'final';
+
+  // 採点済みの出場者を「これまでの採点」用の形にする
+  const scoredEntries = (perfs: Performer[]) =>
+    perfs.flatMap((p) => {
+      const s = scores.find((x) => x.performer_id === p.id);
+      return s ? [{ id: p.id, name: p.name, score: s.score }] : [];
+    });
+
   const handleScore = (score: number, comment: string) => {
     if (!user || !selectedPerformer || !competitionId) return;
     // Use the round ID matching which round is currently being edited
@@ -223,15 +233,18 @@ export default function ScoringPage() {
           onScoreChange={setDraftScore}
         />
         <ScoreComparison
-          currentId={selectedPerformer.id}
-          currentName={selectedPerformer.name}
-          currentScore={draftScore}
-          others={currentRoundPerformers.flatMap((p) => {
-            if (p.id === selectedPerformer.id) return [];
-            const s = scores.find((x) => x.performer_id === p.id);
-            return s ? [{ id: p.id, name: p.name, score: s.score }] : [];
-          })}
+          title={isScoringFinal ? 'これまでの採点（最終決戦）' : 'これまでの採点'}
+          current={{ id: selectedPerformer.id, name: selectedPerformer.name, score: draftScore }}
+          entries={scoredEntries(currentRoundPerformers.filter((p) => p.id !== selectedPerformer.id))}
         />
+        {/* 最終決戦の採点中は、1stラウンドで付けた点数もすべて見られるようにする */}
+        {isScoringFinal && (
+          <ScoreComparison
+            title={firstRound?.name ?? '1stラウンド'}
+            entries={scoredEntries(firstRoundPerformers)}
+            highlightName={selectedPerformer.name}
+          />
+        )}
       </div>
     );
   }

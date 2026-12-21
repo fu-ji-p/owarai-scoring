@@ -7,6 +7,7 @@ interface ScoreCardProps {
   initialComment?: string;
   isScored?: boolean;
   onSubmit: (score: number, comment: string) => void;
+  onScoreChange?: (score: number) => void; // 確定前の点数を親に知らせる
 }
 
 export default function ScoreCard({
@@ -16,6 +17,7 @@ export default function ScoreCard({
   initialComment,
   isScored,
   onSubmit,
+  onScoreChange,
 }: ScoreCardProps) {
   const [score, setScore] = useState(initialScore ?? 70);
   const [comment, setComment] = useState(initialComment ?? '');
@@ -27,6 +29,10 @@ export default function ScoreCard({
     setComment(initialComment ?? '');
     setConfirmed(false);
   }, [performerName, initialScore, initialComment]);
+
+  useEffect(() => {
+    onScoreChange?.(score);
+  }, [score, onScoreChange]);
 
   const handleSubmit = () => {
     onSubmit(score, comment);

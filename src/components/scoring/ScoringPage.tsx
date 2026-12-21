@@ -4,6 +4,7 @@ import { useAuth } from '../../hooks/useAuth';
 import { demoDb } from '../../lib/demoData';
 import { deterministicShuffle, isGojuonOrder } from '../../lib/utils';
 import ScoreCard from './ScoreCard';
+import ScoreComparison from './ScoreComparison';
 import type { Round, Performer, Score } from '../../types/database';
 
 type Phase = 'first-round' | 'select-finalists' | 'final-round';
@@ -18,6 +19,7 @@ export default function ScoringPage() {
   const [scores, setScores] = useState<Score[]>([]);
   const [selectedPerformerId, setSelectedPerformerId] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [draftScore, setDraftScore] = useState(70); // 採点中のスライダーの値
 
   // Final round selection
   const [selectedFinalists, setSelectedFinalists] = useState<Set<string>>(new Set());
@@ -218,6 +220,17 @@ export default function ScoringPage() {
           initialComment={selectedScore?.comment ?? ''}
           isScored={!!selectedScore}
           onSubmit={handleScore}
+          onScoreChange={setDraftScore}
+        />
+        <ScoreComparison
+          currentId={selectedPerformer.id}
+          currentName={selectedPerformer.name}
+          currentScore={draftScore}
+          others={currentRoundPerformers.flatMap((p) => {
+            if (p.id === selectedPerformer.id) return [];
+            const s = scores.find((x) => x.performer_id === p.id);
+            return s ? [{ id: p.id, name: p.name, score: s.score }] : [];
+          })}
         />
       </div>
     );

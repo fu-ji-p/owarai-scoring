@@ -27,7 +27,7 @@ export default function ViewingModeSelect() {
 
   return (
     <div className="min-h-dvh flex flex-col items-center justify-center px-4 py-8">
-      <button onClick={() => navigate('/')} className="absolute top-4 left-4 text-text-secondary hover:text-white p-2">
+      <button onClick={() => navigate('/owarai')} className="absolute top-4 left-4 text-text-secondary hover:text-white p-2">
         ← 戻る
       </button>
 

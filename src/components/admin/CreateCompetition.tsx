@@ -113,7 +113,7 @@ export default function CreateCompetition() {
   if (step === 'type') {
     return (
       <div className="min-h-dvh px-4 py-6 max-w-lg mx-auto">
-        <button onClick={() => navigate('/')} className="text-text-secondary hover:text-white mb-6 block">
+        <button onClick={() => navigate('/owarai')} className="text-text-secondary hover:text-white mb-6 block">
           ← ホームに戻る
         </button>
 

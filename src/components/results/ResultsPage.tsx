@@ -306,7 +306,7 @@ export default function ResultsPage() {
   return (
     <div className="min-h-dvh px-4 py-6 max-w-2xl mx-auto">
       <div className="flex items-center justify-between mb-4">
-        <button onClick={() => navigate('/')} className="text-text-secondary hover:text-white">
+        <button onClick={() => navigate('/owarai')} className="text-text-secondary hover:text-white">
           ← 戻る
         </button>
         <button

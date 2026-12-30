@@ -1,6 +1,9 @@
 # お笑い採点
 
-M-1・R-1・キングオブコントを家族で採点して、結果を比べるための Web アプリです。
+家族6人で使う Web アプリです。ログイン後のメニューから2つの機能を選べます。
+
+- **お笑い採点**: M-1・R-1・キングオブコントを採点して、結果を比べる
+- **正解は一年後クイズ**: お正月に今年の出来事を予想して、1年かけて答え合わせする
 
 - 公開先: https://fu-ji-p.github.io/owarai-scoring/
 - データ: Supabase（無料プランは 1 週間ほど使わないと一時停止します。大会の前にダッシュボードで止まっていないか確認してください）
@@ -19,6 +22,7 @@ npm run dev
 ```
 
 `.env` に `VITE_SUPABASE_URL` と `VITE_SUPABASE_ANON_KEY` が必要です（`.env.example` を参照）。
+Supabase の表は `supabase/migration.sql`（お笑い採点）と `supabase/predictions.sql`（クイズ）を SQL Editor で実行して作ります。
 `main` に push すると GitHub Actions が GitHub Pages に公開します。
 
 ## バージョン管理の手順

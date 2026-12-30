@@ -253,7 +253,7 @@ export default function ScoringPage() {
   if (phase === 'select-finalists' && finalRound) {
     return (
       <div className="min-h-dvh px-4 py-6 max-w-lg mx-auto">
-        <button onClick={() => navigate('/')} className="text-text-secondary hover:text-white mb-4">
+        <button onClick={() => navigate('/owarai')} className="text-text-secondary hover:text-white mb-4">
           ← 戻る
         </button>
 
@@ -323,7 +323,7 @@ export default function ScoringPage() {
     <div className="min-h-dvh px-4 py-6 max-w-lg mx-auto">
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
-        <button onClick={() => navigate('/')} className="text-text-secondary hover:text-white">
+        <button onClick={() => navigate('/owarai')} className="text-text-secondary hover:text-white">
           ← 戻る
         </button>
         <div className="text-sm text-text-secondary">

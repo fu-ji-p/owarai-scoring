@@ -1,7 +1,9 @@
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './hooks/useAuth';
 import LoginPage from './components/auth/LoginPage';
+import MenuPage from './pages/MenuPage';
 import HomePage from './pages/HomePage';
+import PredictionPage from './pages/PredictionPage';
 import CreateCompetition from './components/admin/CreateCompetition';
 import ManageCompetition from './components/admin/ManageCompetition';
 import ViewingModeSelect from './components/scoring/ViewingModeSelect';
@@ -28,7 +30,10 @@ function AppRoutes() {
 
   return (
     <Routes>
-      <Route path="/" element={<HomePage />} />
+      <Route path="/" element={<MenuPage />} />
+      <Route path="/predictions" element={<PredictionPage />} />
+      <Route path="/predictions/:year" element={<PredictionPage />} />
+      <Route path="/owarai" element={<HomePage />} />
       <Route path="/admin/create" element={<CreateCompetition />} />
       <Route path="/admin/competition/:id" element={<ManageCompetition />} />
       <Route path="/competition/:competitionId/mode" element={<ViewingModeSelect />} />

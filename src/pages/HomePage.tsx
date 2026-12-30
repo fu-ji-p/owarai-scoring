@@ -54,6 +54,9 @@ export default function HomePage() {
 
   return (
     <div className="min-h-dvh px-4 py-6 max-w-lg mx-auto">
+      <button onClick={() => navigate('/')} className="text-text-secondary hover:text-white mb-4 block">
+        ← メニュー
+      </button>
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center gap-3">
           <span className="text-3xl">{user.avatar_emoji}</span>

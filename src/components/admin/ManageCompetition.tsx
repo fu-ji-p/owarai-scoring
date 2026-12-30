@@ -19,7 +19,7 @@ export default function ManageCompetition() {
   useEffect(() => {
     if (!id) return;
     const comp = demoDb.getCompetitionById(id);
-    if (!comp) { navigate('/'); return; }
+    if (!comp) { navigate('/owarai'); return; }
     setCompetition(comp);
     refresh();
   }, [id, navigate]);
@@ -97,7 +97,7 @@ export default function ManageCompetition() {
     setIsDeleting(true);
     try {
       await demoDb.deleteCompetition(id);
-      navigate('/');
+      navigate('/owarai');
     } finally {
       setIsDeleting(false);
     }
@@ -114,7 +114,7 @@ export default function ManageCompetition() {
 
   return (
     <div className="min-h-dvh px-4 py-6 max-w-lg mx-auto">
-      <button onClick={() => navigate('/')} className="text-text-secondary hover:text-white mb-4 block">
+      <button onClick={() => navigate('/owarai')} className="text-text-secondary hover:text-white mb-4 block">
         ← ホームに戻る
       </button>
 

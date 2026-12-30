@@ -23,6 +23,7 @@ export default function PredictionRanking({ year, users, answers }: PredictionRa
         pending: mine.filter((a) => a.result === 'pending').length,
       };
     })
+    .filter(({ mine }) => mine.length > 0) // その年に参加していない人は出さない
     .sort((a, b) => b.correct - a.correct);
 
   return (

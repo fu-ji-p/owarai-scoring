@@ -105,7 +105,7 @@ export default function PredictionPage() {
       {loaded && !error && (
         <>
           {years.length > 1 && (
-            <div className="flex gap-2 mb-4 overflow-x-auto">
+            <div className="flex flex-wrap justify-center gap-2 mb-4">
               {years.map((y) => (
                 <button
                   key={y.year}

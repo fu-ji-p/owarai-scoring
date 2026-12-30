@@ -41,47 +41,80 @@ export interface PredictionSection {
   questions: PredictionQuestion[];
 }
 
-const winner = (key: string, label: string): PredictionQuestion => ({
+const single = (key: string, label: string, placeholder: string): PredictionQuestion => ({
   key,
   label,
   max: 1,
-  placeholder: '優勝者を予想',
+  placeholder,
   maxLength: 40,
 });
+const winner = (key: string, label: string) => single(key, label, '優勝者を予想');
 
+// 見出しと同じ内容の問題が1つだけのセクション
+const section = (
+  key: string,
+  emoji: string,
+  title: string,
+  { max = null, placeholder = '芸能人の名前', maxLength = 40 }: Partial<PredictionQuestion> = {}
+): PredictionSection => ({ title, emoji, questions: [{ key, label: '', max, placeholder, maxLength }] });
+
+// 出題する賞レースは年によって違う
+const winners = (year: number): PredictionSection => ({
+  title: 'お笑い賞レースの優勝者',
+  emoji: '🏆',
+  questions: [
+    winner('winner_m1', 'M-1グランプリ'),
+    winner('winner_koc', 'キングオブコント'),
+    winner('winner_r1', 'R-1グランプリ'),
+    ...(year <= 2026 ? [winner('winner_w', 'THE W')] : []),
+    ...(year >= 2023 ? [winner('winner_second', 'THE SECOND')] : []),
+    ...(year >= 2026 ? [winner('winner_double', 'ダブルインパクト')] : []),
+  ],
+});
+
+const baseball: PredictionSection = {
+  title: 'プロ野球の優勝チーム',
+  emoji: '⚾',
+  questions: [
+    single('baseball_central', 'セ・リーグ', 'チーム名'),
+    single('baseball_pacific', 'パ・リーグ', 'チーム名'),
+    single('baseball_japan', '日本シリーズはセ・パどっち？', 'セ or パ'),
+  ],
+};
+
+const one = (placeholder: string): Partial<PredictionQuestion> => ({ max: 1, placeholder });
+const marathon = section('marathon', '🏃', '24時間テレビのマラソンランナー', { max: 1 });
+
+// その年だけの問題（旬チームのあと、紅白の前に出す）
+const yearOnlySections: Record<number, PredictionSection[]> = {
+  2019: [
+    section('era_name', '📜', '新元号は何か？', one('元号')),
+    section('diaper', '👶', '帆のオムツが外れるのは何月か？', one('○月')),
+    section('write_name', '✏️', '帆が自分の名前を書けるようになるのは何月か？', one('○月')),
+    section('aruaru', '😂', '2019年あるある', { placeholder: 'あるある', maxLength: 100 }),
+  ],
+  2020: [
+    section('diaper_night', '🌙', '帆のオムツが夜も完全に外れるのは何月か？', one('○月')),
+    section('bus_cry', '🚌', '帆はバス登園初日、泣く？泣かない？', one('泣く or 泣かない')),
+    marathon,
+    section('olympic_gold', '🥇', '東京オリンピックの金メダル枚数、競技は？', { max: 1, placeholder: '○枚', maxLength: 100 }),
+  ],
+  2021: [section('olympic_held', '🏟️', '東京オリンピックやる？やらない？', one('やる or やらない'))],
+};
+
+// 項目は年ごとに違うので、その年に出題した順に並べる
 export const getPredictionSections = (year: number): PredictionSection[] => [
-  {
-    title: '今年結婚する芸能人',
-    emoji: '💍',
-    questions: [{ key: 'marriage', label: '', max: null, placeholder: '芸能人の名前', maxLength: 40 }],
-  },
-  {
-    title: '今年離婚する芸能人',
-    emoji: '💔',
-    questions: [{ key: 'divorce', label: '', max: null, placeholder: '芸能人の名前', maxLength: 40 }],
-  },
-  {
-    title: 'お笑い賞レースの優勝者',
-    emoji: '🏆',
-    questions: [
-      winner('winner_m1', 'M-1グランプリ'),
-      winner('winner_koc', 'キングオブコント'),
-      winner('winner_r1', 'R-1グランプリ'),
-      ...(year <= 2026 ? [winner('winner_w', 'THE W')] : []), // 2027年からは予想の対象外
-      winner('winner_second', 'THE SECOND'),
-      winner('winner_double', 'ダブルインパクト'),
-    ],
-  },
-  {
-    title: `${year}年末オンエアの『正解は一年後』今が旬チームのメンバー`,
-    emoji: '📺',
-    questions: [{ key: 'shun_team', label: '', max: null, placeholder: 'メンバーの名前', maxLength: 40 }],
-  },
-  {
-    title: 'その他何でも予言',
-    emoji: '🔮',
-    questions: [{ key: 'other', label: '', max: null, placeholder: '例: ○○が紅白に初出場', maxLength: 100 }],
-  },
+  section('marriage', '💍', '今年結婚する芸能人'),
+  section('divorce', '💔', '今年離婚する芸能人'),
+  ...(year <= 2025 ? [section('affair', '🤫', '今年不倫する芸能人')] : []),
+  winners(year),
+  ...(year <= 2024 ? [baseball] : []),
+  section('shun_team', '📺', `${year}年末オンエアの『正解は一年後』今が旬チームのメンバー`, { placeholder: 'メンバーの名前' }),
+  ...(yearOnlySections[year] ?? []),
+  ...(year >= 2020 && year <= 2025 ? [section('kohaku_host', '🎤', '紅白の司会')] : []),
+  ...(year === 2020 ? [section('arashi_song', '🎶', '嵐が紅白で歌う歌', { placeholder: '曲名' })] : []),
+  section('other', '🔮', 'その他何でも予言', { placeholder: '例: ○○が紅白に初出場', maxLength: 100 }),
+  ...(year === 2019 ? [marathon] : []),
 ];
 
 // 表記ゆれ（全角半角・空白・大文字小文字・カップルの順番）をそろえて、同じ答えかどうかを比べる

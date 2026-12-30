@@ -67,6 +67,7 @@ export const getPredictionSections = (year: number): PredictionSection[] => [
       winner('winner_m1', 'M-1グランプリ'),
       winner('winner_koc', 'キングオブコント'),
       winner('winner_r1', 'R-1グランプリ'),
+      ...(year <= 2026 ? [winner('winner_w', 'THE W')] : []), // 2027年からは予想の対象外
       winner('winner_second', 'THE SECOND'),
       winner('winner_double', 'ダブルインパクト'),
     ],
@@ -83,9 +84,15 @@ export const getPredictionSections = (year: number): PredictionSection[] => [
   },
 ];
 
-// 表記ゆれ（全角半角・空白・大文字小文字）をそろえて、同じ答えかどうかを比べる
+// 表記ゆれ（全角半角・空白・大文字小文字・カップルの順番）をそろえて、同じ答えかどうかを比べる
 export const normalizeAnswer = (text: string) =>
-  text.normalize('NFKC').replace(/\s+/g, '').toLowerCase();
+  text
+    .normalize('NFKC')
+    .replace(/[\s\uFE0F]+/g, '')
+    .toLowerCase()
+    .split(/[&×❤💔]/u)
+    .sort()
+    .join('&');
 
 // ===== 状態 =====
 interface PredictionState {
